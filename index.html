@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kelsey Carr — Instructional Designer</title>
+<meta name="description" content="Kelsey Carr — Instructional Designer building e-learning, facilitator guides, and inclusive training experiences.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,500;1,9..144,600&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --gold:#e0a727;
+    --gold-deep:#b98613;
+    --rose:#e19fae;
+    --blush:#f1d5da;
+    --cream:#fffcf9;
+    --ink:#31241c;
+    --ink-soft:#5a473b;
+    --line: rgba(49,36,28,0.14);
+    --shadow: 4px 4px 0 rgba(49,36,28,0.9);
+    --shadow-sm: 3px 3px 0 rgba(49,36,28,0.9);
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Space Grotesk', sans-serif;
+    overflow-x:hidden;
+    position:relative;
+  }
+
+  /* halftone texture layer */
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:0;
+    background-image: radial-gradient(circle, rgba(49,36,28,0.05) 1px, transparent 1.4px);
+    background-size: 16px 16px;
+    opacity:0.5;
+  }
+
+  h1,h2,h3,h4{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    line-height:1.05;
+    letter-spacing:-0.01em;
+  }
+
+  a{color:inherit; text-decoration:none;}
+  ul{list-style:none;}
+  img{max-width:100%; display:block;}
+
+  .eyebrow{
+    font-family:'Space Mono', monospace;
+    text-transform:uppercase;
+    letter-spacing:0.14em;
+    font-size:0.72rem;
+    color:var(--gold-deep);
+    font-weight:700;
+  }
+
+  .wrap{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 32px;
+    position:relative;
+    z-index:1;
+  }
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky;
+    top:0;
+    z-index:100;
+    background:rgba(255,252,249,0.88);
+    backdrop-filter: blur(8px);
+    border-bottom:2px solid var(--ink);
+  }
+  nav.wrap{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding-top:16px;
+    padding-bottom:16px;
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    font-family:'Fraunces', serif;
+    font-weight:700;
+    font-size:1.15rem;
+  }
+  .brand .seal{
+    width:42px;height:42px;
+    animation: spin 22s linear infinite;
+  }
+  @keyframes spin{ to { transform: rotate(360deg);} }
+
+  .nav-links{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    background:var(--blush);
+    border:2px solid var(--ink);
+    border-radius:999px;
+    padding:6px;
+  }
+  .nav-links a{
+    padding:9px 20px;
+    border-radius:999px;
+    font-weight:600;
+    font-size:0.92rem;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+  .nav-links a:hover, .nav-links a.active{
+    background:var(--ink);
+    color:var(--cream);
+  }
+  .nav-cta{
+    display:inline-block;
+    background:var(--gold);
+    border:2px solid var(--ink);
+    border-radius:999px;
+    padding:10px 22px;
+    font-weight:700;
+    font-size:0.92rem;
+    box-shadow:var(--shadow-sm);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    white-space:nowrap;
+  }
+  .nav-cta:hover{ transform:translate(-2px,-2px); box-shadow:5px 5px 0 rgba(49,36,28,0.9); }
+
+  @media (max-width:860px){
+    .nav-links span, .nav-links a:not(.icon-only){ font-size:0.82rem; padding:8px 12px;}
+    .nav-cta{ padding:9px 14px; font-size:0.8rem;}
+  }
+  @media (max-width:680px){
+    nav.wrap{flex-wrap:wrap; gap:12px;}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    padding:110px 0 60px;
+    overflow:hidden;
+  }
+  .hero .wrap{
+    display:grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap:48px;
+    align-items:center;
+  }
+  .hero h1{
+    font-size:clamp(2.6rem, 5.6vw, 4.6rem);
+    margin:18px 0 22px;
+  }
+  .hero h1 em{
+    font-style:italic;
+    font-weight:500;
+    color:var(--gold-deep);
+    position:relative;
+  }
+  .hero p.lede{
+    font-size:1.15rem;
+    color:var(--ink-soft);
+    max-width:46ch;
+    margin-bottom:32px;
+  }
+  .btn-row{ display:flex; gap:16px; flex-wrap:wrap; }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:14px 26px;
+    border-radius:999px;
+    border:2px solid var(--ink);
+    font-weight:700;
+    font-size:0.98rem;
+    box-shadow:var(--shadow-sm);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn:hover{ transform:translate(-2px,-2px); box-shadow:5px 5px 0 rgba(49,36,28,0.9); }
+  .btn-solid{ background:var(--ink); color:var(--cream); }
+  .btn-outline{ background:var(--cream); color:var(--ink); }
+
+  .hero-art{
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .hero-art .sunburst-big{
+    width:100%;
+    max-width:380px;
+    animation: spin 60s linear infinite;
+  }
+  .hero-art .monogram{
+    position:absolute;
+    font-family:'Fraunces', serif;
+    font-weight:700;
+    font-size:3.6rem;
+    color:var(--ink);
+  }
+
+  .scallop-divider{
+    width:100%;
+    height:44px;
+    display:block;
+    margin-top:-2px;
+  }
+
+  /* ---------- MARQUEE / PRINCIPLES STRIP ---------- */
+  .principles{
+    background:var(--ink);
+    color:var(--cream);
+    padding:26px 0;
+    overflow:hidden;
+    border-top:2px solid var(--ink);
+    border-bottom:2px solid var(--ink);
+  }
+  .marquee{
+    display:flex;
+    width:max-content;
+    animation: scroll-left 32s linear infinite;
+    gap:0;
+  }
+  .marquee span{
+    font-family:'Space Mono', monospace;
+    font-size:0.95rem;
+    padding:0 28px;
+    white-space:nowrap;
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+  .marquee span::after{
+    content:"✦";
+    color:var(--gold);
+  }
+  @keyframes scroll-left{
+    from{ transform:translateX(0); }
+    to{ transform:translateX(-50%); }
+  }
+
+  /* ---------- SECTION GENERAL ---------- */
+  section{
+    padding:96px 0;
+    position:relative;
+  }
+  .section-head{
+    max-width:640px;
+    margin-bottom:56px;
+  }
+  .section-head h2{
+    font-size:clamp(2rem, 4vw, 2.9rem);
+    margin-top:14px;
+  }
+  .section-head p{
+    color:var(--ink-soft);
+    margin-top:16px;
+    font-size:1.05rem;
+  }
+
+  /* ---------- ABOUT ---------- */
+  #about{ background:var(--blush); }
+  .about-grid{
+    display:grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap:60px;
+    align-items:start;
+  }
+  .about-portrait{
+    position:relative;
+  }
+  .blob{
+    background:var(--gold);
+    border:2px solid var(--ink);
+    border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%;
+    aspect-ratio: 1;
+    width:100%;
+    max-width:340px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow:var(--shadow);
+    font-family:'Fraunces', serif;
+    font-weight:700;
+    font-size:5rem;
+    color:var(--cream);
+  }
+  .about-copy p{
+    font-size:1.06rem;
+    line-height:1.7;
+    color:var(--ink-soft);
+    margin-bottom:18px;
+  }
+  .about-copy strong{ color:var(--ink); }
+
+  .now-card{
+    margin-top:28px;
+    background:var(--cream);
+    border:2px solid var(--ink);
+    border-radius:18px;
+    padding:24px 26px;
+    box-shadow:var(--shadow-sm);
+  }
+  .now-card h4{
+    font-size:1.05rem;
+    margin-bottom:12px;
+  }
+  .now-card ul li{
+    position:relative;
+    padding-left:22px;
+    margin-bottom:9px;
+    color:var(--ink-soft);
+    font-size:0.96rem;
+  }
+  .now-card ul li::before{
+    content:"◆";
+    position:absolute;
+    left:0;
+    color:var(--gold-deep);
+    font-size:0.7rem;
+    top:6px;
+  }
+
+  .stamp-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:14px;
+    margin-top:34px;
+  }
+  .stamp{
+    font-family:'Space Mono', monospace;
+    font-size:0.82rem;
+    font-weight:700;
+    padding:10px 16px;
+    background:var(--cream);
+    border:2px dashed var(--ink);
+    border-radius:10px;
+    transform:rotate(var(--r,-1deg));
+  }
+  .stamp:nth-child(2n){ --r:1.5deg; }
+  .stamp:nth-child(3n){ --r:-2deg; }
+
+  /* ---------- PROJECTS ---------- */
+  #projects{ background:var(--cream); }
+  .filter-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-bottom:40px;
+  }
+  .filter-chip{
+    font-family:'Space Mono', monospace;
+    font-size:0.8rem;
+    font-weight:700;
+    padding:8px 16px;
+    border:2px solid var(--ink);
+    border-radius:999px;
+    background:var(--cream);
+    cursor:pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .filter-chip.active, .filter-chip:hover{
+    background:var(--ink);
+    color:var(--cream);
+  }
+
+  .project-grid{
+    display:grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap:28px;
+  }
+  @media (max-width: 760px){
+    .project-grid{ grid-template-columns: 1fr; }
+    .about-grid{ grid-template-columns:1fr; }
+  }
+
+  .project-card{
+    background:var(--cream);
+    border:2px solid var(--ink);
+    border-radius:20px;
+    padding:30px;
+    position:relative;
+    box-shadow:var(--shadow);
+    transition: transform 0.2s ease;
+  }
+  .project-card:hover{ transform:translateY(-5px); }
+  .project-card .ticket-notch{
+    position:absolute;
+    top:50%;
+    width:22px;
+    height:22px;
+    background:var(--cream);
+    border:2px solid var(--ink);
+    border-radius:50%;
+    transform:translateY(-50%);
+  }
+  .project-card .ticket-notch.left{ left:-13px; }
+  .project-card .ticket-notch.right{ right:-13px; }
+
+  .project-card .cat{
+    font-family:'Space Mono', monospace;
+    font-size:0.72rem;
+    text-transform:uppercase;
+    letter-spacing:0.1em;
+    color:var(--gold-deep);
+    font-weight:700;
+    margin-bottom:10px;
+  }
+  .project-card h3{
+    font-size:1.4rem;
+    margin-bottom:12px;
+  }
+  .project-card p{
+    color:var(--ink-soft);
+    font-size:0.96rem;
+    line-height:1.6;
+    margin-bottom:18px;
+  }
+  .tag-row{ display:flex; flex-wrap:wrap; gap:8px; }
+  .tag{
+    font-size:0.74rem;
+    font-weight:700;
+    padding:5px 12px;
+    border-radius:999px;
+    background:var(--blush);
+    border:1.5px solid var(--ink);
+  }
+  .project-card.rose .tag{ background:var(--rose); color:var(--cream); }
+  .project-card.gold-top{ border-top:6px solid var(--gold); }
+  .project-card.rose-top{ border-top:6px solid var(--rose); }
+
+  /* ---------- CONTACT / FOOTER ---------- */
+  #contact{
+    background:var(--ink);
+    color:var(--cream);
+    text-align:center;
+  }
+  #contact .seal{
+    width:70px; height:70px;
+    margin:0 auto 24px;
+    animation: spin 22s linear infinite;
+  }
+  #contact h2{
+    font-size:clamp(2rem,5vw,3.2rem);
+    color:var(--cream);
+  }
+  #contact p{
+    color:rgba(255,252,249,0.72);
+    max-width:50ch;
+    margin:18px auto 34px;
+    font-size:1.05rem;
+  }
+  #contact .btn-solid{ background:var(--gold); color:var(--ink); border-color:var(--cream); }
+  #contact .btn-solid:hover{ box-shadow:5px 5px 0 rgba(255,252,249,0.5); }
+
+  footer{
+    background:var(--ink);
+    color:rgba(255,252,249,0.55);
+    text-align:center;
+    padding:26px 0 34px;
+    font-family:'Space Mono', monospace;
+    font-size:0.78rem;
+    border-top:1px solid rgba(255,252,249,0.15);
+  }
+  footer a{ color:rgba(255,252,249,0.8); }
+  footer a:hover{ color:var(--gold); }
+
+  /* reveal on scroll */
+  .reveal{
+    opacity:0;
+    transform:translateY(22px);
+    transition:opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.in{
+    opacity:1;
+    transform:translateY(0);
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation:none !important; transition:none !important; }
+    .reveal{ opacity:1; transform:none; }
+  }
+
+  :focus-visible{
+    outline:3px solid var(--gold-deep);
+    outline-offset:3px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <a href="#home" class="brand">
+      <svg class="seal" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <g>
+          <path d="M50 2 L58 20 L76 10 L72 30 L92 28 L80 44 L98 50 L80 56 L92 72 L72 70 L76 90 L58 80 L50 98 L42 80 L24 90 L28 70 L8 72 L20 56 L2 50 L20 44 L8 28 L28 30 L24 10 L42 20 Z" fill="#e0a727" stroke="#31241c" stroke-width="2"/>
+        </g>
+      </svg>
+      Kelsey Carr
+    </a>
+    <div class="nav-links">
+      <a href="#home" class="nav-link active">Home</a>
+      <a href="#about" class="nav-link">About</a>
+      <a href="#projects" class="nav-link">Projects</a>
+    </div>
+    <a href="#contact" class="nav-cta">Say hello</a>
+  </nav>
+</header>
+
+<!-- ================= HOME ================= -->
+<section id="home" class="hero">
+  <div class="wrap">
+    <div class="hero-copy">
+      <p class="eyebrow">Instructional Designer</p>
+      <h1>Learning that people <em>actually</em> finish.</h1>
+      <p class="lede">I turn dense SME notes, messy processes, and “someone should really document this” into e-learning courses, facilitator guides, and job aids people enjoy showing up for.</p>
+      <div class="btn-row">
+        <a href="#projects" class="btn btn-solid">See the work</a>
+        <a href="#about" class="btn btn-outline">Get to know me</a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <svg class="sunburst-big" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="100" cy="100" r="95" fill="#f1d5da" stroke="#31241c" stroke-width="2"/>
+        <g fill="#e19fae" stroke="#31241c" stroke-width="2">
+          <path d="M100 4 L108 40 L100 30 L92 40 Z"/>
+          <path d="M100 196 L108 160 L100 170 L92 160 Z"/>
+          <path d="M4 100 L40 92 L30 100 L40 108 Z"/>
+          <path d="M196 100 L160 92 L170 100 L160 108 Z"/>
+          <path d="M32 32 L58 50 L44 48 L46 62 Z"/>
+          <path d="M168 168 L142 150 L156 152 L154 138 Z"/>
+          <path d="M168 32 L142 50 L156 48 L154 62 Z"/>
+          <path d="M32 168 L58 150 L44 152 L46 138 Z"/>
+        </g>
+        <circle cx="100" cy="100" r="62" fill="#e0a727" stroke="#31241c" stroke-width="2"/>
+      </svg>
+      <span class="monogram">KC</span>
+    </div>
+  </div>
+
+  <svg class="scallop-divider" viewBox="0 0 1200 44" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,0 C 20,44 40,44 60,0 C 80,44 100,44 120,0 C 140,44 160,44 180,0 C 200,44 220,44 240,0 C 260,44 280,44 300,0 C 320,44 340,44 360,0 C 380,44 400,44 420,0 C 440,44 460,44 480,0 C 500,44 520,44 540,0 C 560,44 580,44 600,0 C 620,44 640,44 660,0 C 680,44 700,44 720,0 C 740,44 760,44 780,0 C 800,44 820,44 840,0 C 860,44 880,44 900,0 C 920,44 940,44 960,0 C 980,44 1000,44 1020,0 C 1040,44 1060,44 1080,0 C 1100,44 1120,44 1140,0 C 1160,44 1180,44 1200,0 L1200,44 L0,44 Z" fill="#31241c"/>
+  </svg>
+</section>
+
+<div class="principles">
+  <div class="marquee" aria-hidden="true">
+    <span>Clarity over clutter</span>
+    <span>Built for real learners</span>
+    <span>Rise &amp; Articulate fluent</span>
+    <span>Inclusive by design</span>
+    <span>SME notes → finished course</span>
+    <span>Facilitator-ready guides</span>
+    <span>Clarity over clutter</span>
+    <span>Built for real learners</span>
+    <span>Rise &amp; Articulate fluent</span>
+    <span>Inclusive by design</span>
+    <span>SME notes → finished course</span>
+    <span>Facilitator-ready guides</span>
+  </div>
+</div>
+
+<!-- ================= ABOUT ================= -->
+<section id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-portrait reveal">
+        <div class="blob">KC</div>
+        <div class="now-card">
+          <h4>On my desk this month</h4>
+          <ul>
+            <li>Converting a relationship-management course into a workplace-wide version</li>
+            <li>Building quiz banks &amp; brand-research exercises for an ecommerce course</li>
+            <li>Prepping the next DEI committee learning session</li>
+          </ul>
+        </div>
+      </div>
+      <div class="about-copy reveal">
+        <p class="eyebrow">About me</p>
+        <h2>Hi, I'm Kelsey.</h2>
+        <p>I design learning experiences for a content team that lives at the intersection of <strong>instructional design</strong>, <strong>content development</strong>, and <strong>marketing operations</strong>. Most days, that means turning a stack of SME notes into a course someone can actually finish — and want to.</p>
+        <p>I build primarily in <strong>Rise</strong> — accordions, tabs, flashcards, scenarios, knowledge checks — and I'm just as comfortable structuring a facilitator guide in Word or a Lunch &amp; Learn deck in PowerPoint. I care about scope: every course I touch has a clear boundary, a clear learner, and a clear "so what."</p>
+        <p>I also sit on our <strong>DEI committee</strong>, where I've hosted webinars and built resource guides that make inclusive practices feel practical instead of theoretical — because the best learning design and the most human design are usually the same thing.</p>
+        <div class="stamp-row">
+          <span class="stamp">Rise &amp; Articulate</span>
+          <span class="stamp">Instructional Design</span>
+          <span class="stamp">DEI &amp; Inclusive Learning</span>
+          <span class="stamp">Facilitator Guides</span>
+          <span class="stamp">Content Strategy</span>
+          <span class="stamp">Workshop Design</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROJECTS ================= -->
+<section id="projects">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Selected work</p>
+      <h2>Courses, guides, and other things people finish.</h2>
+      <p>A few recent projects — spanning full Rise courses, learner worksheets, and facilitator materials built from scratch alongside subject matter experts.</p>
+    </div>
+
+    <div class="filter-row" role="tablist" aria-label="Project categories">
+      <button class="filter-chip active" data-filter="all">All</button>
+      <button class="filter-chip" data-filter="course">E-Learning Course</button>
+      <button class="filter-chip" data-filter="dei">DEI</button>
+      <button class="filter-chip" data-filter="guide">Facilitator Guide</button>
+    </div>
+
+    <div class="project-grid">
+
+      <article class="project-card gold-top reveal" data-cat="course">
+        <span class="ticket-notch left"></span><span class="ticket-notch right"></span>
+        <p class="cat">E-Learning Course · Rise</p>
+        <h3>UTM Parameters &amp; Affiliate Tracking</h3>
+        <p>A self-paced course demystifying UTM parameters for affiliate program managers, paired with a hands-on learner worksheet and answer key so the skill sticks after the module closes.</p>
+        <div class="tag-row">
+          <span class="tag">Rise</span>
+          <span class="tag">Worksheet + Key</span>
+          <span class="tag">Affiliate Marketing</span>
+        </div>
+      </article>
+
+      <article class="project-card rose-top rose reveal" data-cat="course">
+        <span class="ticket-notch left"></span><span class="ticket-notch right"></span>
+        <p class="cat">E-Learning Course · Rise</p>
+        <h3>Relationship Management, Reimagined</h3>
+        <p>Adapted a client-relationship course into a generic, org-wide workplace skills version — rewriting scenarios and knowledge checks so any team could see themselves in it.</p>
+        <div class="tag-row">
+          <span class="tag">Course Redesign</span>
+          <span class="tag">Scenario-Based</span>
+        </div>
+      </article>
+
+      <article class="project-card gold-top reveal" data-cat="dei">
+        <span class="ticket-notch left"></span><span class="ticket-notch right"></span>
+        <p class="cat">Webinar + Resource Guide</p>
+        <h3>Inclusive Communication</h3>
+        <p>Hosted a live virtual webinar for the DEI committee, then built a companion resource guide so attendees had something practical to return to long after the session ended.</p>
+        <div class="tag-row">
+          <span class="tag">DEI</span>
+          <span class="tag">Live Facilitation</span>
+          <span class="tag">Resource Guide</span>
+        </div>
+      </article>
+
+      <article class="project-card rose-top rose reveal" data-cat="course">
+        <span class="ticket-notch left"></span><span class="ticket-notch right"></span>
+        <p class="cat">E-Learning Course · Rise</p>
+        <h3>Editor Gifting, Start to Finish</h3>
+        <p>A full course covering why and when to gift, common challenges, and team exercises — built to give new team members a confident, repeatable process on day one.</p>
+        <div class="tag-row">
+          <span class="tag">New Hire Ready</span>
+          <span class="tag">Team Exercises</span>
+        </div>
+      </article>
+
+      <article class="project-card gold-top reveal" data-cat="guide">
+        <span class="ticket-notch left"></span><span class="ticket-notch right"></span>
+        <p class="cat">Facilitator Guide · PowerPoint</p>
+        <h3>Lunch &amp; Learn: Four Service Channels</h3>
+        <p>Designed a cross-team deck introducing four distinct service channels, built for a facilitator to present live and for attendees to reference afterward.</p>
+        <div class="tag-row">
+          <span class="tag">PowerPoint</span>
+          <span class="tag">Cross-Team</span>
+        </div>
+      </article>
+
+      <article class="project-card rose-top rose reveal" data-cat="guide">
+        <span class="ticket-notch left"></span><span class="ticket-notch right"></span>
+        <p class="cat">Facilitator Guide · Word</p>
+        <h3>Client-Facing Deck Types</h3>
+        <p>Restructured a sprawling 7-lesson blueprint into a tight, copy-paste-ready 3-lesson course, complete with a hands-on misplaced-content activity for practice.</p>
+        <div class="tag-row">
+          <span class="tag">Restructured</span>
+          <span class="tag">Practical Activity</span>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact">
+  <div class="wrap">
+    <svg class="seal" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M50 2 L58 20 L76 10 L72 30 L92 28 L80 44 L98 50 L80 56 L92 72 L72 70 L76 90 L58 80 L50 98 L42 80 L24 90 L28 70 L8 72 L20 56 L2 50 L20 44 L8 28 L28 30 L24 10 L42 20 Z" fill="#e0a727" stroke="#fffcf9" stroke-width="2"/>
+    </svg>
+    <p class="eyebrow" style="color:#e0a727;">Let's build something learners finish</p>
+    <h2>Have a course that needs a home?</h2>
+    <p>Whether it's a single module or a full curriculum, I'd love to hear what you're working on.</p>
+    <a href="mailto:hello@kelseycarr.com" class="btn btn-solid">hello@kelseycarr.com</a>
+  </div>
+</section>
+
+<footer>
+  <p>&copy; 2026 Kelsey Carr · Instructional Design Portfolio · <a href="#home">Back to top ↑</a></p>
+</footer>
+
+<script>
+  // active nav link on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-link');
+  const setActive = () => {
+    let current = sections[0].id;
+    sections.forEach(sec => {
+      const rect = sec.getBoundingClientRect();
+      if (rect.top <= 120) current = sec.id;
+    });
+    navLinks.forEach(link => {
+      link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+    });
+  };
+  window.addEventListener('scroll', setActive);
+  setActive();
+
+  // reveal on scroll
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+
+  // project filter
+  const chips = document.querySelectorAll('.filter-chip');
+  const cards = document.querySelectorAll('.project-card');
+  chips.forEach(chip => {
+    chip.addEventListener('click', () => {
+      chips.forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      const filter = chip.dataset.filter;
+      cards.forEach(card => {
+        card.style.display = (filter === 'all' || card.dataset.cat === filter) ? '' : 'none';
+      });
+    });
+  });
+</script>
+
+</body>
+</html>
